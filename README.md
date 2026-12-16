@@ -1,19 +1,40 @@
-# MSK Shop Telegram bot
+<div align="center">
 
-A Telegram companion for a storefront. Customers can pay for an existing order or open a support ticket in a private chat.
+# MSK Shop Telegram Bot
+
+Order payments and support tickets with **asynchronous Python** and **aiogram 3**.
+
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![aiogram 3](https://img.shields.io/badge/aiogram%203-168AC2?logo=telegram&logoColor=white) ![Fluent](https://img.shields.io/badge/Fluent-5850AB)
+
+[Flows](#conversation-flows) · [Handlers](tgbotbase3/handlers/personal_actions.py) · [Dispatcher](tgbotbase3/dispatcher.py) · [Localization](tgbotbase3/l10n/locale.ftl)
+
+</div>
+
+---
+
+I implemented two private-chat workflows for a storefront. The bot keeps track of the next expected input so an order ID and a support message follow different paths through the same chat.
 
 ## Conversation flows
 
-| Flow | How it works |
-|---|---|
-| Order payment | The bot requests an order ID, checks the order and handles pre-checkout and successful payment events. |
-| Customer support | The bot collects a description of the problem and stores a ticket for follow-up. |
-| Operator replies | Ticket commands let an operator review requests and send an answer. |
+| Task | User action | Bot behavior |
+|:---|:---|:---|
+| Pay for an order | Select payment and enter the order ID | Look up the order, handle pre-checkout and process the payment confirmation |
+| Ask for help | Choose support and describe the issue | Collect the message and save a ticket |
+| Answer a ticket | Review open tickets and select a reply | Route the operator’s answer to the customer |
 
-The [private chat handlers](tgbotbase3/handlers/personal_actions.py) implement the flows. Start with the [entry point](tgbotbase3/bot.py) and [dispatcher](tgbotbase3/dispatcher.py) to trace event routing. [Fluent messages](tgbotbase3/l10n/locale.ftl) hold localized text.
+The [private chat handlers](tgbotbase3/handlers/personal_actions.py) define the conversation states, ticket schema and database calls. The [entry point](tgbotbase3/bot.py) and [dispatcher](tgbotbase3/dispatcher.py) connect those handlers to the bot.
 
-## Development context
+## Commands
 
-The bot depends on a compatible shop database and external payment services. Use an isolated test bot, synthetic orders and sandbox payment settings for development.
+| Command | Purpose |
+|:---|:---|
+| `/start` | Open the main menu |
+| `/view_all_tickets` | List support tickets |
+| `/reply_ticket` | Send a ticket response |
+| `/answer_format` | Show the expected reply format |
 
-The project builds on an [aiogram 3 starter template](tgbotbase3/README.md). See the [original MIT license](tgbotbase3/LICENSE) for attribution.
+## Development
+
+Use the [dependency list](tgbotbase3/requirements.txt), a separate test bot, a compatible shop database and sandbox payments. The [Fluent messages](tgbotbase3/l10n/locale.ftl) contain localized text.
+
+Built on an [aiogram starter template](tgbotbase3/README.md) by Priler. See the [original MIT license](tgbotbase3/LICENSE).
